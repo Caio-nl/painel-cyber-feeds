@@ -1,0 +1,61 @@
+# Monta feeds.json a cada 30 minutos e grava na branch "data" (só esse arquivo, um commit só, sem histórico).
+# Segurança:
+# - roda só no horário agendado ou à mão (workflow_dispatch): nada de pull_request, então forks não rodam nada;
+# - nenhuma action de terceiros (nem actions/checkout): só git e o Node que já vêm no runner;
+# - o token só pode escrever neste repositório (contents: write) e só neste job; o resto fica sem permissão;
+# - nenhum segredo: os feeds são públicos.
+name: Atualizar feeds
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar o código e o feeds.json anterior
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git init -q src
+          cd src
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $AUTH"
+          git remote add origin "https://github.com/$REPO.git"
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+          if git fetch -q --depth 1 origin data 2>/dev/null; then git show FETCH_HEAD:feeds.json > ../previous.json; else echo '{}' > ../previous.json; fi
+
+      - name: Testes
+        run: node src/scripts/test.mjs
+
+      - name: Montar feeds.json
+        run: node src/scripts/build.mjs src/sources.json previous.json feeds.json
+
+      - name: Gravar na branch data
+        run: |
+          set -euo pipefail
+          cd src
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan data-new
+          git rm -rq --cached .
+          cp ../feeds.json feeds.json
+          git add feeds.json
+          git commit -qm "feeds $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force origin data-new:data

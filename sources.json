@@ -1,0 +1,23 @@
+{
+  "_": "Fontes do agregador. tab: news, br ou intel. site: o único domínio (e subdomínios) aceito nos links da fonte. O widget tem a mesma lista e descarta fonte ou link fora dela.",
+  "sources": [
+    { "tag": "BleepingComputer", "short": "Bleeping", "tab": "news", "url": "https://www.bleepingcomputer.com/feed/", "site": "bleepingcomputer.com" },
+    { "tag": "The Hacker News", "short": "THN", "tab": "news", "url": "https://feeds.feedburner.com/TheHackersNews", "site": "thehackernews.com" },
+    { "tag": "Krebs on Security", "short": "Krebs", "tab": "news", "url": "https://krebsonsecurity.com/feed/", "site": "krebsonsecurity.com" },
+    { "tag": "SANS Internet Storm Center", "short": "ISC", "tab": "news", "url": "https://isc.sans.edu/rssfeed_full.xml", "site": "isc.sans.edu" },
+    { "tag": "The Record", "short": "The Record", "tab": "news", "url": "https://therecord.media/feed", "site": "therecord.media" },
+    { "tag": "NCSC UK", "short": "NCSC", "tab": "news", "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml", "site": "ncsc.gov.uk" },
+
+    { "tag": "Minuto da Segurança", "short": "Minuto", "tab": "br", "url": "https://minutodaseguranca.blog.br/feed/", "site": "minutodaseguranca.blog.br" },
+    { "tag": "Crypto ID", "short": "Crypto ID", "tab": "br", "url": "https://cryptoid.com.br/feed/", "site": "cryptoid.com.br" },
+
+    { "tag": "Unit 42", "short": "Unit 42", "tab": "intel", "url": "https://unit42.paloaltonetworks.com/feed/", "site": "unit42.paloaltonetworks.com" },
+    { "tag": "Cisco Talos", "short": "Talos", "tab": "intel", "url": "https://blog.talosintelligence.com/rss/", "site": "blog.talosintelligence.com" },
+    { "tag": "Google Threat Intelligence", "short": "Google TI", "tab": "intel", "url": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v", "site": "cloud.google.com" },
+    { "tag": "Microsoft Threat Intelligence", "short": "Microsoft", "tab": "intel", "url": "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/", "site": "microsoft.com" },
+    { "tag": "Check Point Research", "short": "Check Point", "tab": "intel", "url": "https://research.checkpoint.com/feed/", "site": "research.checkpoint.com" },
+    { "tag": "SOCRadar", "short": "SOCRadar", "tab": "intel", "url": "https://socradar.io/feed/", "site": "socradar.io" },
+    { "tag": "ESET WeLiveSecurity", "short": "ESET", "tab": "intel", "url": "https://www.welivesecurity.com/en/rss/feed/", "site": "welivesecurity.com" },
+    { "tag": "Kaspersky Securelist", "short": "Securelist", "tab": "intel", "url": "https://securelist.com/feed/", "site": "securelist.com" }
+  ]
+}
