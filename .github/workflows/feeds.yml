@@ -56,6 +56,6 @@ jobs:
           git checkout -q --orphan data-new
           git rm -rq --cached .
           cp ../feeds.json feeds.json
-          git add feeds.json
+          git add -f feeds.json
           git commit -qm "feeds $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force origin data-new:data
