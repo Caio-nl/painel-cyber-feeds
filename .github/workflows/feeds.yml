@@ -42,7 +42,7 @@ jobs:
           if git fetch -q --depth 1 origin data 2>/dev/null; then git show FETCH_HEAD:feeds.json > ../previous.json; else echo '{}' > ../previous.json; fi
 
       - name: Testes
-        run: node src/scripts/test.mjs
+        run: node src/scripts/test.mjs && node src/scripts/smoke.mjs
 
       - name: Montar feeds.json
         run: node src/scripts/build.mjs src/sources.json previous.json feeds.json

@@ -17,12 +17,16 @@ podem ser quantas forem, inclusive feeds grandes (Cisco Talos, Google Threat Int
   marca de urgente (exploração ativa ou dia zero).
 - `scripts/build.mjs`: baixa as fontes e monta o `feeds.json`.
 - `scripts/test.mjs`: testes das defesas.
+- `scripts/smoke.mjs`: roda o `build.mjs` de ponta a ponta com feeds simulados, sem rede.
+- `scripts/check.sh`: tudo o que tem de passar (testes, build simulado, nenhum binário, gitleaks no histórico).
 - `.github/workflows/feeds.yml`: o agendamento.
+- `.github/workflows/check.yml`: roda o `check.sh` a cada push e pull request.
 
 Só manchetes públicas e links: nenhum dado pessoal, nenhuma chave, nenhum segredo.
 
 ## Segurança
-- O workflow roda só no horário agendado ou à mão. Não roda em pull request, então um fork não executa nada aqui.
+- O workflow que grava o `feeds.json` roda só no horário agendado ou à mão, nunca em pull request.
+  O de verificações roda também em pull request, mas com token só de leitura e sem segredo nenhum.
 - Nenhuma action de terceiros, nem `actions/checkout`: só git e o Node que já vêm no runner. Sem dependências npm.
 - O token do workflow só escreve neste repositório, e só no job que grava o arquivo.
 - Cada fonte só aceita links https do próprio domínio (sem `usuário@`, sem porta diferente de 443). Títulos
@@ -35,8 +39,8 @@ Só manchetes públicas e links: nenhum dado pessoal, nenhuma chave, nenhum segr
 - Commits locais passam pelo gitleaks (`.githooks/pre-commit`; ative com `git config core.hooksPath .githooks`).
 
 ## Rodar localmente
-    node scripts/test.mjs
-    echo '{}' > previous.json
+    bash scripts/check.sh          # sem rede
+    echo '{}' > previous.json      # com rede: baixa as fontes de verdade
     node scripts/build.mjs sources.json previous.json feeds.json
 
 ## Adicionar ou trocar fonte
