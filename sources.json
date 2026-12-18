@@ -10,6 +10,10 @@
 
     { "tag": "Minuto da Segurança", "short": "Minuto", "tab": "br", "url": "https://minutodaseguranca.blog.br/feed/", "site": "minutodaseguranca.blog.br" },
     { "tag": "Crypto ID", "short": "Crypto ID", "tab": "br", "url": "https://cryptoid.com.br/feed/", "site": "cryptoid.com.br" },
+    { "tag": "Security Leaders", "short": "Sec Leaders", "tab": "br", "url": "https://securityleaders.com.br/feed/", "site": "securityleaders.com.br" },
+    { "tag": "Boletim Sec", "short": "Boletim Sec", "tab": "br", "url": "https://boletimsec.com/feed/", "site": "boletimsec.com" },
+    { "tag": "Olhar Digital", "short": "Olhar Digital", "tab": "br", "url": "https://olhardigital.com.br/seguranca/feed/", "site": "olhardigital.com.br" },
+    { "tag": "Convergência Digital", "short": "Convergência", "tab": "br", "url": "https://convergenciadigital.com.br/category/seguranca/feed/", "site": "convergenciadigital.com.br" },
 
     { "tag": "Unit 42", "short": "Unit 42", "tab": "intel", "url": "https://unit42.paloaltonetworks.com/feed/", "site": "unit42.paloaltonetworks.com" },
     { "tag": "Cisco Talos", "short": "Talos", "tab": "intel", "url": "https://blog.talosintelligence.com/rss/", "site": "blog.talosintelligence.com" },
