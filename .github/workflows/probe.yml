@@ -1,0 +1,34 @@
+# Testa feeds candidatos a partir dos servidores do GitHub (de onde o agregador baixa de verdade). Só à mão.
+# Não grava nada: token só de leitura, nenhum segredo, nenhuma action de terceiros.
+name: Testar feeds
+
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Arquivo de candidatos"
+        default: "probe/br.json"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o código
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git init -q src && cd src
+          git remote add origin "https://github.com/$REPO.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Testar
+        env:
+          LIST: ${{ inputs.list }}
+        run: |
+          case "$LIST" in probe/*.json) ;; *) echo "lista fora de probe/"; exit 1 ;; esac
+          cd src && node scripts/probe.mjs "$LIST"

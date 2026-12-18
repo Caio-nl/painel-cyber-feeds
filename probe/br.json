@@ -1,0 +1,18 @@
+{
+  "_": "Candidatos a fonte da aba BR, para o teste do workflow probe.yml. Só sites de notícia ou alerta de segurança em português. Um candidato pode ter vários endereços de feed a testar.",
+  "candidates": [
+    { "tag": "CISO Advisor", "urls": ["https://www.cisoadvisor.com.br/feed/"] },
+    { "tag": "The Hack", "urls": ["https://thehack.com.br/feed/"] },
+    { "tag": "Convergência Digital (segurança)", "urls": ["https://www.convergenciadigital.com.br/feed/", "https://convergenciadigital.com.br/category/seguranca/feed/"] },
+    { "tag": "CERT.br", "urls": ["https://www.cert.br/rss/certbr-rss.xml", "https://cert.br/rss/certbr-rss.xml"] },
+    { "tag": "CTIR Gov", "urls": ["https://www.gov.br/ctir/pt-br/assuntos/alertas-e-recomendacoes/alertas/RSS"] },
+    { "tag": "Security Report", "urls": ["https://www.securityreport.com.br/feed/", "https://securityreport.com.br/feed/"] },
+    { "tag": "Security Leaders", "urls": ["https://securityleaders.com.br/feed/"] },
+    { "tag": "Boletim Sec", "urls": ["https://boletimsec.com.br/feed/"] },
+    { "tag": "Canaltech (segurança)", "urls": ["https://canaltech.com.br/rss/seguranca/"] },
+    { "tag": "Olhar Digital (segurança)", "urls": ["https://olhardigital.com.br/category/seguranca/feed/", "https://olhardigital.com.br/seguranca/feed/"] },
+    { "tag": "TecMundo (segurança)", "urls": ["https://www.tecmundo.com.br/seguranca/feed", "https://rss.tecmundo.com.br/feed"] },
+    { "tag": "Tecnoblog (segurança)", "urls": ["https://tecnoblog.net/tema/seguranca/feed/"] },
+    { "tag": "Baguete (segurança)", "urls": ["https://www.baguete.com.br/rss/noticias/seguranca"] }
+  ]
+}
